@@ -116,6 +116,9 @@ html{scroll-padding-top:120px}
 .shots{list-style:none;margin:36px 0 0;padding:0 0 14px;display:grid;grid-template-columns:repeat(6,216px);gap:20px;overflow-x:auto;scroll-snap-type:x proximity}
 .shots li{scroll-snap-align:start}
 .shots p{margin-top:10px;color:var(--sub);font-size:16px}
+.menus{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.menus img{width:100%;border-radius:12px;border:1px solid #454b3e}
+.menus p{margin-top:10px;color:var(--sub);font-size:16px}
 .phone{border-radius:18px;border:1px solid #454b3e;width:100%}
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 44px;margin-top:52px}
 .feats h3{font-size:20px;padding-top:14px;border-top:2px solid var(--accent)}
@@ -187,6 +190,7 @@ html{scroll-padding-top:120px}
 }
 @media(max-width:700px){.choose .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
+ .menus{grid-template-columns:repeat(3,82%);gap:14px;overflow-x:auto;padding-bottom:12px}
  .card{padding:24px 22px}.card h2{font-size:27px}
  .gauge .wrap{gap:10px}.gauge p{font-size:14px}.gauge .sides button{padding:0 8px;font-size:13px}
  .feats,.steps6,.folk{grid-template-columns:minmax(0,1fr)}
