@@ -4,18 +4,18 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // ── 작전 지도 · 진영 ── 게임의 src/game/data/world.ts, dungeons.ts, src/lib/world-map-data.ts와 같은 값
 const M = {
-  town_blue: ['청색 마을', '1~20', '서부 평야 뒤에 세운 마을. 마을 안에서는 전투가 없고, 밑으로 뻗은 갱도가 첫 던전이다.', [['지하 갱도', '지하 7층']]],
-  town_red: ['적색 마을', '1~20', '중앙 고속도로 뒤에 세운 마을. 마을 안에서는 전투가 없고, 비워 둔 보급창고가 첫 던전이다.', [['폐 보급창고', '지하 4층 ~ 지상 3층']]],
-  west_plains: ['서부 평야', '20~27', '연구소 사고 뒤 가장 먼저 봉쇄된 들판. 병원과 관공서에 남은 사람들이 그대로 감염됐다.', [['종합 병원', '지상 8층'], ['관공서', '지하 1층 ~ 지상 5층'], ['지하 수로', '지하 6층']]],
-  south_mine: ['남부 광산', '26~35', '문을 닫은 노천 광산. 관리소 2층은 두 진영이 함께 쓰는 거점이고, 갱도는 하수처리장까지 뻗는다.', [['광산 관리소', '지상 3층'], ['지하 갱도', '지하 6층']]],
-  central_ridge: ['중부 산맥', '33~43', '연구소를 내려다보는 바위 산맥. 약탈자와 껍질 변이체가 고갯길을 나눠 가졌다.', [['야생 동굴', '지하 5층']]],
-  central_hwy: ['중앙 고속도로', '20~27', '피난 차량이 멈춰 선 고속도로. 마지막 수송대와 함께 감염이 들어왔다.', [['도로 관리 사무소', '지상 5층'], ['지하 톨게이트', '지하 3층']]],
-  south_hwy: ['남부 고속도로', '26~35', '기름에 젖은 화물 도로. 지하 차도 2층은 두 진영이 함께 쓰는 거점이다.', [['지하 차도', '지하 3층'], ['관공서', '지하 3층 ~ 지상 3층']]],
-  north_hwy: ['북부 고속도로', '33~43', '공항과 시청으로 이어지는 도심 도로. 무너진 건물 사이를 약탈자 저격수가 지킨다.', [['공항', '지하 1층 ~ 지상 4층'], ['시청', '지상 5층'], ['대형마트', '지상 3층']]],
-  north_forest: ['북부 숲', '42~54', '탈출한 실험체가 숨어든 숲. 두 진영의 선발대가 처음으로 맞부딪친다.', [['기상 관측소', '지하 5층 ~ 지상 3층'], ['야생 동굴', '지하 5층']]],
-  undercorridor: ['지하연결 복도', '46~58', '남부 관공서와 하수처리장을 잇는 지하 3개 층. 던전 깊은 층의 통로로만 들어간다.', [['지하연결 복도', '지하 3층']]],
-  sewage_plant: ['하수처리장', '46~58', '연구소의 배양액이 흘러드는 하수 시설. 광산, 연구소, 복도에서 모두 닿는다.', [['하수처리장', '단층']]],
-  infected_lab: ['감염 연구소', '54~70', '프로젝트 키메라가 시작된 곳. 다섯 건물이 지하 3층에서 이어지고, 완성형 실험체가 깨어났다.', [['중앙 연구소', '지하 3층 ~ 지상 8층'], ['실험 A동', '지하 5층 ~ 지상 2층'], ['실험 B동', '지하 4층 ~ 지상 3층'], ['연구소 병원', '지하 3층 ~ 지상 2층'], ['자재 창고', '지하 3층 ~ 지상 3층']]],
+  town_blue: ['청색 마을', '1~20', '청색 진영의 시작 마을입니다. 마을 안에서는 전투가 없습니다.', [['지하 갱도', '지하 7층']]],
+  town_red: ['적색 마을', '1~20', '적색 진영의 시작 마을입니다. 마을 안에서는 전투가 없습니다.', [['폐 보급창고', '지하 4층 ~ 지상 3층']]],
+  west_plains: ['서부 평야', '20~27', '청색 진영의 첫 필드 사냥터입니다. 종합 병원, 관공서, 지하 수로 던전이 있습니다.', [['종합 병원', '지상 8층'], ['관공서', '지하 1층 ~ 지상 5층'], ['지하 수로', '지하 6층']]],
+  south_mine: ['남부 광산', '26~35', '폐쇄된 노천 광산입니다. 광산 관리소 2층은 양 진영 공용 거점이고, 지하 갱도는 하수처리장과 연결됩니다.', [['광산 관리소', '지상 3층'], ['지하 갱도', '지하 6층']]],
+  central_ridge: ['중부 산맥', '33~43', '총을 쓰는 약탈자와 방어력이 높은 갑각 변이체가 나옵니다. 대구경 총기가 유리합니다.', [['야생 동굴', '지하 5층']]],
+  central_hwy: ['중앙 고속도로', '20~27', '적색 진영의 첫 필드 사냥터입니다. 도로 관리 사무소와 지하 톨게이트 던전이 있습니다.', [['도로 관리 사무소', '지상 5층'], ['지하 톨게이트', '지하 3층']]],
+  south_hwy: ['남부 고속도로', '26~35', '화물차가 다니던 산업 도로입니다. 지하 차도 2층은 양 진영 공용 거점입니다.', [['지하 차도', '지하 3층'], ['관공서', '지하 3층 ~ 지상 3층']]],
+  north_hwy: ['북부 고속도로', '33~43', '공항, 시청, 대형마트 던전이 있는 도심 지역입니다. 약탈자 저격수를 조심하세요.', [['공항', '지하 1층 ~ 지상 4층'], ['시청', '지상 5층'], ['대형마트', '지상 3층']]],
+  north_forest: ['북부 숲', '42~54', '양 진영이 처음 만나는 지역입니다. 연구소에서 탈출한 실험체와 상대 진영 병력이 함께 나옵니다.', [['기상 관측소', '지하 5층 ~ 지상 3층'], ['야생 동굴', '지하 5층']]],
+  undercorridor: ['지하연결 복도', '46~58', '남부 관공서와 하수처리장을 잇는 지하 3층 던전입니다. 다른 던전의 깊은 층을 통해서만 들어갈 수 있습니다.', [['지하연결 복도', '지하 3층']]],
+  sewage_plant: ['하수처리장', '46~58', '연구소 폐수가 흘러드는 지역입니다. 남부 광산, 감염 연구소, 지하연결 복도에서 들어갈 수 있습니다.', [['하수처리장', '단층']]],
+  infected_lab: ['감염 연구소', '54~70', '최종 지역입니다. 건물 5개가 지하 3층에서 하나로 연결되며, 마지막 보스는 프로토타입입니다.', [['중앙 연구소', '지하 3층 ~ 지상 8층'], ['실험 A동', '지하 5층 ~ 지상 2층'], ['실험 B동', '지하 4층 ~ 지상 3층'], ['연구소 병원', '지하 3층 ~ 지상 2층'], ['자재 창고', '지하 3층 ~ 지상 3층']]],
 };
 const SHAPE = {
   town_blue: [[394,570],[[496,130],[176,130],[176,798],[252,782],[324,758],[404,726],[452,699],[483,698],[549,708],[636,702],[622,683],[610,650],[609,566],[604,526],[588,494],[558,460],[532,422],[495,305],[493,286],[506,214],[496,130]]],
@@ -54,7 +54,7 @@ const board = (() => {
     for (const t of tags) t.setAttribute('aria-pressed', t.dataset.id === at);
     $('pins').innerHTML = SITES[at].map(([x, y]) => `<circle class="pin" cx="${x}" cy="${y}" r="17"/>`).join('');
     const m = M[at];
-    $('info').innerHTML = `<h3>${m[0]}</h3><p class="lv">${shut ? '상대 진영 마을이라 들어갈 수 없다' : `적 레벨 ${m[1]}`}</p><p>${m[2]}</p><ul>${m[3].map(([n, f]) => `<li>${n}<span>${f}</span></li>`).join('')}</ul>`;
+    $('info').innerHTML = `<h3>${m[0]}</h3><p class="lv">${shut ? '상대 진영 마을 (입장 불가)' : `적 레벨 ${m[1]}`}</p><p>${m[2]}</p><ul>${m[3].map(([n, f]) => `<li>${n}<span>${f}</span></li>`).join('')}</ul>`;
   };
   war.addEventListener('click', (e) => { const t = e.target.closest('[data-id]'); if (t) { at = t.dataset.id; show(); } });
   return () => { at = HOME[side][1]; show(); const b = tags.find((t) => t.dataset.id === at); frame.scrollLeft = b.offsetLeft - frame.clientWidth / 2; };
@@ -70,7 +70,7 @@ const board = (() => {
   const areas = [...earth.querySelectorAll('.area')];
   $('gway').innerHTML = Array.from({ length: 8 }, (_, i) => `<li><a href="#s${i + 1}"></a></li>`).join('');
   const links = [...$('gway').querySelectorAll('a')];
-  let now = steps[0], foes = '';
+  let now = steps[0];
   const cardOf = (s) => [...s.querySelectorAll('.card')].find((c) => !c.hidden);
   const regOf = (s) => s.dataset.reg || cardOf(s)?.dataset.reg;
 
@@ -96,12 +96,6 @@ const board = (() => {
     const mine = now.dataset.view === 'all' && now.id === 'side' ? HOME[side] : [];
     for (const a of areas) a.setAttribute('class', `area${mine.includes(a.dataset.id) ? ' home' : ''}${a.dataset.id === reg ? ' sel' : ''}`);
     $('trail').innerHTML = no || now.id === 'side' ? list.slice(1).map((id, i) => `<path class="${i + 2 <= no ? 'gone' : ''}" d="M${SHAPE[list[i]][0]}L${SHAPE[id][0]}"/>`).join('') + list.map((id, i) => `<circle class="${i + 1 <= no ? 'gone' : ''}" cx="${SHAPE[id][0][0]}" cy="${SHAPE[id][0][1]}" r="${i + 1 === no ? 15 : 9}"/>`).join('') : '';
-    const next = cardOf(now)?.dataset.foes || '';
-    if (next !== foes) {
-      foes = next;
-      $('foes').className = `foes${reg && SHAPE[reg][0][0] >= 1200 ? ' right' : ''}`;
-      $('foes').innerHTML = next && next.split(' ').map((f, i) => `<img class="${i ? '' : 'boss'}" src="img/e_${f}.webp" alt="">`).join('');
-    }
   };
   // 카드는 지역 반대편에 둔다
   const place = () => { for (const s of steps) { const r = regOf(s); if (r) s.classList.toggle('east', SHAPE[r][0][0] < 1200); } };
@@ -144,7 +138,7 @@ const board = (() => {
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   const arrow = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   $('slots').innerHTML = ROWS.map((k) => `<div class="slot"><span>${GEAR[k][0]}</span><button type="button" data-k="${k}" data-d="-1" aria-label="이전 ${GEAR[k][0]}">${arrow('M15 5l-7 7 7 7')}</button><b id="w-${k}"></b><button type="button" data-k="${k}" data-d="1" aria-label="다음 ${GEAR[k][0]}">${arrow('M9 5l7 7-7 7')}</button></div>`).join('');
-  $('grades').innerHTML = Array.from({ length: 11 }, (_, i) => `<button type="button" data-g="${i + 1}" aria-label="${i + 1}등급" aria-pressed="false">${i + 1}</button>`).join('') + '<button type="button" class="rnd" data-g="0">무작위로 입기</button>';
+  $('grades').innerHTML = Array.from({ length: 11 }, (_, i) => `<button type="button" data-g="${i + 1}" aria-label="${i + 1}등급" aria-pressed="false">${i + 1}</button>`).join('') + '<button type="button" class="rnd" data-g="0">랜덤 착용</button>';
   // 발바닥이 무대의 94% 높이에 오도록 놓는다
   const layer = (src, wide = 1, foot = 232) => { const w = ZOOM * wide * 100; return `<img src="img/${src}.webp" alt="" style="width:${w}%;left:${50 - w / 2}%;top:${94 - w * foot / 256}%">`; };
   const draw = () => {
