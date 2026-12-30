@@ -2,29 +2,6 @@
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-// ── 시작 여섯 컷 ──
-{
-  const cuts = [...$('cuts').children], bars = [...document.querySelectorAll('.bars i')], btn = $('cplay');
-  const ICON = { play: 'M8 5l11 7-11 7z', stop: 'M9 5v14M15 5v14' };
-  let n = 0, timer = 0;
-  const show = (i) => {
-    n = (i + cuts.length) % cuts.length;
-    cuts.forEach((c, k) => { c.classList.toggle('on', k === n); c.setAttribute('aria-hidden', k !== n); });
-    bars.forEach((b, k) => b.classList.toggle('on', k === n));
-    $('cno').textContent = `컷 ${n + 1} / ${cuts.length}`;
-  };
-  const play = (on) => {
-    clearInterval(timer);
-    timer = on ? setInterval(() => show(n + 1), 5500) : 0;
-    btn.setAttribute('aria-label', on ? '멈춤' : '재생');
-    btn.querySelector('path').setAttribute('d', on ? ICON.stop : ICON.play);
-  };
-  btn.addEventListener('click', () => play(!timer));
-  $('cprev').addEventListener('click', () => { play(false); show(n - 1); });
-  $('cnext').addEventListener('click', () => { play(false); show(n + 1); });
-  show(0); play(!calm);
-}
-
 // ── 작전 지도 · 진영 ── 게임의 src/game/data/world.ts, dungeons.ts, src/lib/world-map-data.ts와 같은 값
 const M = {
   town_blue: ['청색 마을', '1~20', '서부 평야 뒤에 세운 마을. 마을 안에서는 전투가 없고, 밑으로 뻗은 갱도가 첫 던전이다.', [['지하 갱도', '지하 7층']]],
@@ -60,31 +37,94 @@ const TUNNELS = [[[400,955],[546,1309]],[[546,1309],[1247,1392]],[[1260,751],[12
 // 이름표 자리 (겹치지 않게 지역 가운데에서 조금 옮긴 것)
 const LABEL = { town_blue: [394,690], town_red: [1964,625], west_plains: [610,860], south_mine: [500,1440], central_ridge: [740,250], central_hwy: [1800,925], south_hwy: [1900,1400], north_hwy: [1590,240], north_forest: [1190,250], infected_lab: [1185,985], undercorridor: [1480,1235], sewage_plant: [1247,1545] };
 const HOME = { blue: ['town_blue', 'west_plains', 'south_mine', 'central_ridge'], red: ['town_red', 'central_hwy', 'south_hwy', 'north_hwy'] };
-{
+let side = 'blue';
+const paths = () => Object.entries(SHAPE).map(([id, s]) => `<path class="area" data-id="${id}" d="M${s[1].join('L')}Z"/>`).join('');
+
+// ── 직접 둘러보는 지도 ──
+const board = (() => {
   const war = $('war'), frame = $('frame');
-  let side = 'blue', at = 'west_plains';
+  let at = 'west_plains';
   const pct = ([x, y]) => `left:${((x - 176) / 20.48).toFixed(2)}%;top:${((y - 130) / 15.36).toFixed(2)}%`;
-  war.insertAdjacentHTML('beforeend', `<svg viewBox="176 130 2048 1536" aria-hidden="true">${Object.entries(SHAPE).map(([id, s]) => `<path class="area" data-id="${id}" d="M${s[1].join('L')}Z"/>`).join('')}${TUNNELS.map((t) => `<path class="tun" d="M${t.join('L')}"/>`).join('')}<g id="pins"></g></svg>${Object.keys(M).map((id) => `<button type="button" data-id="${id}" style="${pct(LABEL[id])}">${M[id][0]}<small>레벨 ${M[id][1]}</small></button>`).join('')}`);
+  war.insertAdjacentHTML('beforeend', `<svg viewBox="176 130 2048 1536" aria-hidden="true">${paths()}${TUNNELS.map((t) => `<path class="tun" d="M${t.join('L')}"/>`).join('')}<g id="pins"></g></svg>${Object.keys(M).map((id) => `<button type="button" data-id="${id}" style="${pct(LABEL[id])}">${M[id][0]}<small>레벨 ${M[id][1]}</small></button>`).join('')}`);
   const areas = [...war.querySelectorAll('.area')], tags = [...war.querySelectorAll('button')];
-  const center = () => { const b = tags.find((t) => t.dataset.id === at); frame.scrollLeft = b.offsetLeft - frame.clientWidth / 2; };
   const show = () => {
     const shut = at === (side === 'blue' ? 'town_red' : 'town_blue');
     for (const a of areas) a.setAttribute('class', `area${HOME[side].includes(a.dataset.id) ? ' home' : ''}${a.dataset.id === at ? ' sel' : ''}`);
-    war.querySelector('#pins').before(areas.find((a) => a.dataset.id === at));
+    $('pins').before(areas.find((a) => a.dataset.id === at));
     for (const t of tags) t.setAttribute('aria-pressed', t.dataset.id === at);
     $('pins').innerHTML = SITES[at].map(([x, y]) => `<circle class="pin" cx="${x}" cy="${y}" r="17"/>`).join('');
     const m = M[at];
     $('info').innerHTML = `<h3>${m[0]}</h3><p class="lv">${shut ? '상대 진영 마을이라 들어갈 수 없다' : `적 레벨 ${m[1]}`}</p><p>${m[2]}</p><ul>${m[3].map(([n, f]) => `<li>${n}<span>${f}</span></li>`).join('')}</ul>`;
-    for (const b of document.querySelectorAll('[data-pick]')) b.setAttribute('aria-pressed', b.dataset.pick === side);
-    for (const s of document.querySelectorAll('.spot[data-side]')) s.hidden = s.dataset.side !== side;
   };
   war.addEventListener('click', (e) => { const t = e.target.closest('[data-id]'); if (t) { at = t.dataset.id; show(); } });
+  return () => { at = HOME[side][1]; show(); const b = tags.find((t) => t.dataset.id === at); frame.scrollLeft = b.offsetLeft - frame.clientWidth / 2; };
+})();
+
+// ── 지도를 따라 들어가는 길 ── 화면 가운데에 온 단락이 가리키는 지역으로 지도를 옮긴다
+{
+  const LATE = ['north_forest', 'undercorridor', 'sewage_plant', 'infected_lab'];
+  const box = $('jmap'), earth = $('earth'), gauge = $('gauge');
+  const steps = [...document.querySelector('.legs').children];
+  const way = () => [...HOME[side], ...LATE];
+  earth.insertAdjacentHTML('beforeend', `<svg viewBox="176 130 2048 1536">${paths()}<g id="trail"></g></svg>`);
+  const areas = [...earth.querySelectorAll('.area')];
+  $('gway').innerHTML = Array.from({ length: 8 }, (_, i) => `<li><a href="#s${i + 1}"></a></li>`).join('');
+  const links = [...$('gway').querySelectorAll('a')];
+  let now = steps[0], foes = '';
+  const cardOf = (s) => [...s.querySelectorAll('.card')].find((c) => !c.hidden);
+  const regOf = (s) => s.dataset.reg || cardOf(s)?.dataset.reg;
+
+  const camera = (reg) => {
+    const W = box.clientWidth, H = box.clientHeight, slim = W < 900, fit = Math.max(W / 2048, H / 1536);
+    const s = reg ? Math.max(fit, W / (slim ? 640 : 1150)) : fit;
+    const [x, y] = reg ? SHAPE[reg][0] : [slim ? 1185 : 1200, 898];
+    const tx = W * (!reg || slim ? .5 : x < 1200 ? .3 : .7), ty = H * (reg && slim ? .3 : .5);
+    const hold = (v, min) => Math.min(0, Math.max(min, v));
+    earth.style.transform = `translate(${hold(tx - (x - 176) * s, W - 2048 * s)}px,${hold(ty - (y - 130) * s, H - 1536 * s)}px) scale(${s})`;
+  };
+  const draw = () => {
+    const rest = now.classList.contains('rest'), reg = regOf(now), list = way();
+    // 정비 단락에서는 지도가 가려지므로 앞 구역에 머문다
+    const from = rest ? steps.slice(0, steps.indexOf(now)).reverse().find((s) => s.dataset.no) : now;
+    const no = Number(from?.dataset.no || (now.dataset.done ? 8 : 0));
+    gauge.classList.toggle('on', no > 0);
+    $('gnow').innerHTML = no ? `<b>레벨 ${M[list[no - 1]][1]}</b> ${M[list[no - 1]][0]}` : '';
+    links.forEach((a, i) => { a.textContent = M[list[i]][0]; a.className = i + 1 < no ? 'past' : ''; i + 1 === no ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'); });
+    gauge.style.setProperty('--go', Math.max(0, no - 1) / 7);
+    if (rest) return;
+    camera(reg);
+    const mine = now.dataset.view === 'all' && now.id === 'side' ? HOME[side] : [];
+    for (const a of areas) a.setAttribute('class', `area${mine.includes(a.dataset.id) ? ' home' : ''}${a.dataset.id === reg ? ' sel' : ''}`);
+    $('trail').innerHTML = no || now.id === 'side' ? list.slice(1).map((id, i) => `<path class="${i + 2 <= no ? 'gone' : ''}" d="M${SHAPE[list[i]][0]}L${SHAPE[id][0]}"/>`).join('') + list.map((id, i) => `<circle class="${i + 1 <= no ? 'gone' : ''}" cx="${SHAPE[id][0][0]}" cy="${SHAPE[id][0][1]}" r="${i + 1 === no ? 15 : 9}"/>`).join('') : '';
+    const next = cardOf(now)?.dataset.foes || '';
+    if (next !== foes) {
+      foes = next;
+      $('foes').className = `foes${reg && SHAPE[reg][0][0] >= 1200 ? ' right' : ''}`;
+      $('foes').innerHTML = next && next.split(' ').map((f, i) => `<img class="${i ? '' : 'boss'}" src="img/e_${f}.webp" alt="">`).join('');
+    }
+  };
+  // 카드는 지역 반대편에 둔다
+  const place = () => { for (const s of steps) { const r = regOf(s); if (r) s.classList.toggle('east', SHAPE[r][0][0] < 1200); } };
+  const pick = (v) => {
+    const top = now.getBoundingClientRect().top;
+    side = v;
+    for (const b of document.querySelectorAll('[data-pick]')) b.setAttribute('aria-pressed', b.dataset.pick === side);
+    for (const s of document.querySelectorAll('.card[data-side]')) s.hidden = s.dataset.side !== side;
+    place(); draw(); board();
+    return top;
+  };
   for (const b of document.querySelectorAll('[data-pick]')) b.addEventListener('click', () => {
-    const y = b.getBoundingClientRect().top;
-    side = b.dataset.pick; at = HOME[side][1]; show(); center();
-    scrollBy(0, b.getBoundingClientRect().top - y);
+    const own = gauge.contains(b) ? now : b, y = own.getBoundingClientRect().top;
+    pick(b.dataset.pick);
+    scrollBy(0, own.getBoundingClientRect().top - y);
   });
-  show(); center();
+  for (const b of document.querySelectorAll('[data-go]')) b.addEventListener('click', () => { pick(b.dataset.go); $('s1').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); });
+  const seen = new IntersectionObserver((list) => { for (const e of list) if (e.isIntersecting) { now = e.target; draw(); } }, { rootMargin: '-50% 0px -49% 0px' });
+  steps.forEach((s) => seen.observe(s));
+  new IntersectionObserver(([e]) => gauge.classList.toggle('off', !e.isIntersecting), { rootMargin: '-130px 0px -40% 0px' }).observe($('journey'));
+  addEventListener('resize', () => { if (!now.classList.contains('rest')) camera(regOf(now)); });
+  pick('blue');
+  requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('live')));
 }
 
 // ── 장비 입혀 보기 ── 게임의 src/game/data/gear-visuals.ts와 같은 목록. [그림, 이름, 나오는 등급 시작, 끝]
