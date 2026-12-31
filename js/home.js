@@ -12,7 +12,7 @@ const M = {
   central_hwy: ['중앙 고속도로', '20~27', '적색 진영의 첫 필드 사냥터입니다. 도로 관리 사무소와 지하 톨게이트 던전이 있습니다.', [['도로 관리 사무소', '지상 5층'], ['지하 톨게이트', '지하 3층']]],
   south_hwy: ['남부 고속도로', '26~35', '화물차가 다니던 산업 도로입니다. 지하 차도 2층은 양 진영 공용 거점입니다.', [['지하 차도', '지하 3층'], ['관공서', '지하 3층 ~ 지상 3층']]],
   north_hwy: ['북부 고속도로', '33~43', '공항, 시청, 대형마트 던전이 있는 도심 지역입니다. 약탈자 저격수를 조심하세요.', [['공항', '지하 1층 ~ 지상 4층'], ['시청', '지상 5층'], ['대형마트', '지상 3층']]],
-  north_forest: ['북부 숲', '42~54', '양 진영이 처음 만나는 PVP 지역입니다. 연구소에서 탈출한 실험체와 상대 진영 병력이 함께 나옵니다.', [['기상 관측소', '지하 5층 ~ 지상 3층'], ['야생 동굴', '지하 5층']]],
+  north_forest: ['북부 숲', '42~54', '양 진영이 처음 만나는 지역입니다. 연구소에서 탈출한 실험체가 나옵니다.', [['기상 관측소', '지하 5층 ~ 지상 3층'], ['야생 동굴', '지하 5층']]],
   central_front: ['중앙 교전지', '48~58', '북부 숲과 감염 연구소 사이의 자유 PVP 지역입니다. 양 끝에 두 진영의 전진 기지가 있습니다.', [['청색 전진 기지', '서쪽 끝'], ['적색 전진 기지', '동쪽 끝']]],
   south_front: ['남부 교전지', '52~62', '감염 연구소 남쪽의 자유 PVP 지역입니다. 하수처리장으로 내려가는 입구가 있습니다.', [['청색 전진 기지', '서쪽 끝'], ['적색 전진 기지', '동쪽 끝'], ['하수처리장 입구', '남쪽']]],
   undercorridor: ['지하연결 복도', '46~58', '남부 관공서와 하수처리장을 잇는 지하 3층 던전입니다. 다른 던전의 깊은 층을 통해서만 들어갈 수 있습니다.', [['지하연결 복도', '지하 3층']]],
@@ -107,7 +107,7 @@ const board = (() => {
     const top = now.getBoundingClientRect().top;
     side = v;
     for (const b of document.querySelectorAll('[data-pick]')) b.setAttribute('aria-pressed', b.dataset.pick === side);
-    for (const s of document.querySelectorAll('.card[data-side]')) s.hidden = s.dataset.side !== side;
+    for (const s of document.querySelectorAll('.legs [data-side]')) s.hidden = s.dataset.side !== side;
     place(); draw(); board();
     return top;
   };
@@ -116,7 +116,7 @@ const board = (() => {
     pick(b.dataset.pick);
     scrollBy(0, own.getBoundingClientRect().top - y);
   });
-  for (const b of document.querySelectorAll('[data-go]')) b.addEventListener('click', () => { pick(b.dataset.go); $('s1').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); });
+  for (const b of document.querySelectorAll('[data-go]')) b.addEventListener('click', () => { pick(b.dataset.go); $('ch1').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); });
   const seen = new IntersectionObserver((list) => { for (const e of list) if (e.isIntersecting) { now = e.target; draw(); } }, { rootMargin: '-50% 0px -49% 0px' });
   steps.forEach((s) => seen.observe(s));
   new IntersectionObserver(([e]) => gauge.classList.toggle('off', !e.isIntersecting), { rootMargin: '-130px 0px -40% 0px' }).observe($('journey'));

@@ -57,6 +57,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .text table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15.5px;line-height:1.6}
 .text th,.text td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}
 .text thead th{color:var(--sub);font-weight:500}
+.scroll{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px}
+.text .grid{margin:0;font-size:14.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.text .grid th,.text .grid td{padding:9px 12px;text-align:right}
+.text .grid th:first-child,.text .grid td:first-child{position:sticky;left:0;background:var(--soft);text-align:left}
+.text .grid tbody tr:last-child td{border-bottom:0}
+.text .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .note{background:var(--soft);border-radius:10px;padding:18px 20px;margin:20px 0}
 .mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--soft);border-radius:10px;padding:20px 22px;margin:20px 0}
 .mail b{font-size:18px;font-weight:600;user-select:all;margin-right:auto}
@@ -90,5 +96,12 @@ details>div{padding:0 0 18px;color:var(--sub)}
  .text tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
  .text td{display:block;border:0;padding:2px 0}
  .text td::before{content:attr(data-l);display:block;font-size:14px;color:var(--sub)}
+ .text :is(.grid,.num) thead{display:table-header-group}
+ .text :is(.grid,.num) tr{display:table-row}
+ .text .num{font-size:14.5px}
+ .text .num td{display:table-cell;padding:10px 6px 10px 0;border-bottom:1px solid var(--line)}
+ .text .grid td{display:table-cell;padding:9px 12px;border-bottom:1px solid var(--line)}
+ .text :is(.grid,.num) td::before{content:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:370px){.text .num{font-size:13px;letter-spacing:-.02em}.text .num th,.text .num td{padding-right:3px!important}}
