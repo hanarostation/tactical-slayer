@@ -29,13 +29,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn.line:hover{background:none;border-color:var(--ink)}
 
 .foot{border-top:1px solid var(--line);padding-block:44px 56px;font-size:15px;color:var(--sub)}
-.foot .wrap{display:grid;gap:28px}
+.foot .wrap{display:grid;gap:14px}
 .foot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 26px}
 .foot ul a{display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--ink);font-weight:500}
 .foot ul a:hover{text-decoration:underline}
-.foot dl{margin:0;display:flex;flex-wrap:wrap;gap:4px 24px}
-.foot dl div{display:flex;gap:8px}
-.foot dd{margin:0;color:var(--ink)}
 
 /* 문서 페이지 */
 .dochead{padding-block:64px 36px;border-bottom:1px solid var(--line)}
@@ -105,3 +102,4 @@ details>div{padding:0 0 18px;color:var(--sub)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:370px){.text .num{font-size:13px;letter-spacing:-.02em}.text .num th,.text .num td{padding-right:3px!important}}
+.text .biz{margin-top:40px;font-size:12px;line-height:1.7;color:var(--sub)}
