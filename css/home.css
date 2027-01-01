@@ -40,6 +40,13 @@ html{scroll-padding-top:120px}
 .copy h1{font-size:clamp(36px,5.6vw,68px)}
 .copy p{margin-top:20px}.copy .state{font-size:15px;margin-top:18px;color:var(--sub)}
 .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.store{display:inline-flex;align-items:center;gap:18px;margin-top:28px;padding:12px 24px 12px 12px;background:rgb(30 33 27/.94);border:1px solid var(--edge);border-radius:14px;text-decoration:none}
+.store:hover{border-color:var(--accent)}
+.store img{width:164px;height:164px;border-radius:8px;flex:none}
+.store b{display:block;font-size:19px}
+.store small{display:block;margin-top:4px;font-size:15px;color:var(--sub)}
+.store .mo{display:none}
+@media(hover:none) and (pointer:coarse){.store .mo{display:block}.store .pc{display:none}}
 .choose{padding-block:18vh 34vh}
 .choose .wrap{grid-template-columns:repeat(2,minmax(0,380px));justify-content:space-between;gap:28px}
 .choose header{grid-column:1/-1;justify-self:center;text-align:center;max-width:600px;background:rgb(21 23 19/.94);border-radius:14px;padding:22px 30px 26px}
@@ -202,6 +209,7 @@ html{scroll-padding-top:120px}
 }
 @media(max-width:700px){.choose .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
+ .store{display:flex;gap:14px;padding-right:14px}.store img{width:123px;height:123px}.store b{font-size:17px}
  .menus{grid-template-columns:repeat(3,82%);gap:14px;overflow-x:auto;padding-bottom:12px}
  .card{padding:24px 22px}.card h2{font-size:27px}
  .gauge .wrap{gap:10px}.gauge p{font-size:14px}.gauge .sides button{padding:0 8px;font-size:13px}
