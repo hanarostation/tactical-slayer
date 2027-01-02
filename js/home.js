@@ -136,7 +136,7 @@ const board = (() => {
     weapon: ['총', [['smg','기관단총'],['pdw','개인방어화기'],['carbine','카빈'],['assault','돌격소총'],['akm','돌격소총, 곡선 탄창'],['battle','전투소총'],['bullpup','불펍 소총'],['dmr','지정사수소총'],['sniper','저격소총'],['amr','대물저격총'],['lmg','경기관총'],['gpmg','범용기관총'],['gl','유탄발사기']]],
   };
   // 긴 총은 넓게 담은 그림이라 그만큼 크게 겹친다 (ks-art.ts KS_WEAPON_FIT)
-  const WIDE = { amr: [1.5, 222], gpmg: [1.5, 222], lmg: [1.3, 225], sniper: [1.3, 225] };
+  const WIDE = { akm: [1.3, 215], battle: [1.3, 215], dmr: [1.3, 215], sniper: [1.5, 212], amr: [1.5, 212], lmg: [1.5, 212], gpmg: [1.5, 212] };
   const ORDER = ['outfit', 'boots', 'belt', 'vest', 'head', 'weapon'], ROWS = ['head', 'vest', 'outfit', 'boots', 'belt', 'weapon'];
   const ZOOM = 1.04, wear = { head: 9, vest: 5, outfit: 6, boots: 4, belt: 6, weapon: 2 };
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -144,7 +144,7 @@ const board = (() => {
   $('slots').innerHTML = ROWS.map((k) => `<div class="slot"><span>${GEAR[k][0]}</span><button type="button" data-k="${k}" data-d="-1" aria-label="이전 ${GEAR[k][0]}">${arrow('M15 5l-7 7 7 7')}</button><b id="w-${k}"></b><button type="button" data-k="${k}" data-d="1" aria-label="다음 ${GEAR[k][0]}">${arrow('M9 5l7 7-7 7')}</button></div>`).join('');
   $('grades').innerHTML = Array.from({ length: 11 }, (_, i) => `<button type="button" data-g="${i + 1}" aria-label="${i + 1}등급" aria-pressed="false">${i + 1}</button>`).join('') + '<button type="button" class="rnd" data-g="0">랜덤 착용</button>';
   // 발바닥이 무대의 94% 높이에 오도록 놓는다
-  const layer = (src, wide = 1, foot = 232) => { const w = ZOOM * wide * 100; return `<img src="img/${src}.webp" alt="" style="width:${w}%;left:${50 - w / 2}%;top:${94 - w * foot / 256}%">`; };
+  const layer = (src, wide = 1.14, foot = 221) => { const w = ZOOM * wide * 100; return `<img src="img/${src}.webp" alt="" style="width:${w}%;left:${50 - w / 2}%;top:${94 - w * foot / 256}%">`; };
   const draw = () => {
     $('stage').innerHTML = layer('l_base') + ORDER.map((k) => { const id = GEAR[k][1][wear[k]][0]; return layer(`l_${k}_${id}`, ...(k === 'weapon' ? WIDE[id] ?? [] : [])); }).join('');
     for (const k of ROWS) { const g = GEAR[k][1][wear[k]]; $(`w-${k}`).innerHTML = g[1] + (g[2] ? `<small>${g[2]}~${g[3]}등급</small>` : ''); }

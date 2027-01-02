@@ -133,8 +133,9 @@ html{scroll-padding-top:120px}
 .shots{list-style:none;margin:36px 0 0;padding:0 0 14px;display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:20px;overflow-x:auto;scroll-snap-type:x proximity}
 .shots li{scroll-snap-align:start}
 .shots p{margin-top:10px;color:var(--sub);font-size:16px}
-.menus{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.menus{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,300px));gap:20px}
 .menus img{width:100%;border-radius:12px;border:1px solid #454b3e}
+.menus .phone{border-radius:18px}
 .menus p{margin-top:10px;color:var(--sub);font-size:16px}
 .phone{border-radius:18px;border:1px solid #454b3e;width:100%}
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 44px;margin-top:52px}
